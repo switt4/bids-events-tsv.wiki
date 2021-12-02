@@ -14,7 +14,7 @@ The following wiki is meant as an additional resource with more examples, as wel
 
 3. ```value``` is defined as either a string or number that is a marker value associated with the event.  The example given is to supply the value of the TTL pulse recorded at the onset of the stimulus.  From the various studies we currently have running, we could not come up with another example use of this column for fMRI experiments.
 
-4. ```HED``` is defined as a Hierarchical Event Descriptor tag.  The HED specification allows users to describe each stimulus using a standardized set of terms. 
+4. ```HED``` is defined as a Hierarchical Event Descriptor tag.  The HED specification allows users to describe each stimulus using a standardized set of terms. [Appendix III](https://bids-specification.readthedocs.io/en/stable/99-appendices/03-hed.html) offers a number of examples for describing stimuli in terms of the HED specification, including annotating each event directly using this optional ```HED``` column, annotating events using a custom column including event categories, and annotating events by some value contained in an existing column.  For these latter two options, the HED tags are included in the events.json file.
 
 ### Example of ```trial_type``` and ```HED``` for a more complex experiment.
 
