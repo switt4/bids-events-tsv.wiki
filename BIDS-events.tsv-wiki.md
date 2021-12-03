@@ -24,6 +24,54 @@ The BIDS specification states that any number of additional columns can be added
 
 Below are examples of what we think are best practices for including custom columns in an events.tsv for two different tasks.  We also include examples of how the custom columns should be described in the events.json, as well as some brief explanation for our choices.
 
+
+### Example 1: 
+
+This task presents alcohol and neutral pictures and requires participants to respond with a rating of their current level of craving.
+
+| onset         | duration    | trial_type  | response_time | stim_file        | response_craving |
+| ------------- |-------------| ------------|---------------|------------------|------------------|
+| 66.51	        | 4358.29     | ETOH        | 20029.68      | Beer9.jpg        | 7                |
+| 25585.16	| 4359.25     | ETOH        | 5679.22       | Wine2.jpg        | 6                |
+| 37247.17	| 4043.1      | ETOH        | 2859.73       | MultiBeer7.jpg   | 6                |
+| 46626.41	| 4334.75     | ETOH        | 1934.64       | MultiLiquor6.jpg | 7                |
+| 54234.64	| 4077.43     | NEUTRAL     | 8716.95       | 7003.jpg         | 3                |
+
+```
+{
+    "trial_type": {
+        "LongName": "Stimulus Type",
+        "Description": "Indicates the content of the picture displayed",
+        "Levels": {
+            "ETOH": "Picture containing alcohol or alcohol paraphernalia",
+            "NEUTRAL": "Picture containing non-alcohol-related objects",
+        }
+    }
+}
+
+{
+    "response_craving": {
+        "LongName": "Behavioral Rating of Craving",
+        "Description": "Participants rating feelings of craving experienced during each picture on a scale from 1 = no craving to 9 = extreme craving",
+        "Levels": {
+            "1": "No feelings of craving",
+            "2": "Very mild feelings of craving",
+            "3": "Mild feelings of craving",
+            "4": "Slightly more than mild feelings of craving",
+            "5": "Increasingly noticeable feelings of craving",
+            "6": "Moderate feelings of craving",
+            "7": "Slightly strong feelings of craving",
+            "8": "Very strong feelings of craving",
+            "9": "Extreme feelings of craving",
+        }
+    }
+}
+```
+
+
+
+
+
  
 
 
