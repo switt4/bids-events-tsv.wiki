@@ -25,7 +25,7 @@ The BIDS specification states that any number of additional columns can be added
 Below are examples of what we think are best practices for including custom columns in an events.tsv for two different tasks.  We also include examples of how the custom columns should be described in the events.json, as well as some brief explanation for our choices.
 
 
-### Example 1: 
+### Example 1 
 
 This task presents alcohol and neutral pictures and requires participants to respond with a rating of their current level of craving.
 
@@ -68,9 +68,71 @@ This task presents alcohol and neutral pictures and requires participants to res
 }
 ```
 
+### Example 2
+
+This task looks at the interaction between humor (jokes vs non-jokes) and ambiguity (ambiguous vs unambiguous).  Participants need to make two responses to each audio stimulus.  First, participants need to respond whether the stimulus represents a joke or not.  Second, the participants need to rate how funny they thought the stimulus was.
+
+|onset	| duration	| trial_type	| stim_file	| response_correct	| response_funny	| response_time_correct	| response_time_funny |
+|---------------|-------|-------|---------------|-------|-------|---------------|---------|
+| 2075.52	| 5.57	| UJ	| 13UJ.ogg	| 0	| 99	| 5046.55	| 5052.91 |
+| 27650.8	| 5.113	| AJ	| 36AJ.ogg	| 1	| 99	| 2346.33	| 5094.79 |
+| 54616.88	| 5.95	| ANJ	| 33ANJ.ogg	| 0	| 1	| 5049.89	| 2891.23 |
+| 77530.01	| 5.836	| UJ	| 21UJ.ogg	| 1	| 2	| 1805.95	| 2711.87 |
+| 98150.09	| 6.646	| UNJ	| 14UNJ.ogg	| 1	| 1	| 3651.18	| 2753.99 |
 
 
-
+```
+{
+  "onset": {
+    "LongName": "Stimulus Onset",
+    "Description": "Time of stimulus onset relative to first volume acquisition (in milliseconds)"
+  },
+  "duration": {
+    "LongName": "Duration of Stimulus",
+    "Description": "Duration of stimulus event measured from the onset (in seconds)"
+  },
+  "trial_type": {
+    "LongName": "Audio Clip Type",
+    "Description": "Indicates the type of audio file played",
+    "Levels": {
+      "UJ": "Unambiguous Joke",
+      "AJ": "Ambiguous Joke",
+      "UNJ": "Unambiguous Non-Joke",
+      "ANJ": "Ambiguous Non-Joke"
+    }
+  },
+  "stim_file": {
+    "LongName": "Audio Clip Filename",
+    "Description": "Audio clip stimulus filenames (in .ogg format)"
+  },
+  "response_correct": {
+    "LongName": "Joke vs. Non-Joke Response Accuracy",
+    "Description": "Indicates whether participant's response about whether the audio clip was a joke or not was correct or incorrect",
+    "Levels": {
+      "0": "Incorrect",
+      "1": "Correct"
+    }
+  },
+  "response_funny": {
+    "LongName": "Behavioral Rating of Funniness",
+    "Description": "Participants rating how funny they thought the audio clip was on a scale from 1 = not funny at all to 9 = extremely funny",
+    "Levels": {
+      "1": "Not funny at all",
+      "2": "Mildly funny",
+      "3": "Moderately funny",
+      "4": "Extremely funny"
+    }
+  },
+  "response_time_correct": {
+    "LongName": "Response Time for Joke vs. Non-Joke Response",
+    "Description": "Time for participants to make the joke vs. non-joke response judgement"
+  },
+  "response_time_funny": {
+    "LongName": "Response Time for Funniness Response",
+    "Description": "Time for participants to make the funninness rating response"
+  }
+}
+```
 
  
 
