@@ -134,6 +134,17 @@ This task looks at the interaction between humor (jokes vs non-jokes) and ambigu
 }
 ```
 
+## Frequently Asked Questions
+
+1. **What is a .tsv file?** 
+TSV stands for “tab-separated values”. A .tsv file stores tab-delimited text in a tabular (i.e., has rows and columns) structure. Basic .tsv files can be created manually in spreadsheet software such as Microsoft Excel. They can also be created in multiple programming languages (e.g., Python, Matlab, R). See the BIDS documentation on Metadata file formats to learn how to read and write .tsv and .json files in Python, Matlab, and R.
+
+2. **What if my events are determined by participant responses?**
+Events are often defined by participants’ responses. Therefore, it is important to include additional columns that describe these responses. To keep things consistent between studies, it is a good idea to keep a consistent nomenclature such as “response_xx” (with “xx” representing a unique identifier to describe that type of response). For example, “response_confidence” could be used as a column name for participants’ responses on a confidence rating scale.  
+
+3. **What if I have multiple responses for each stimulus?**
+Some tasks involve participants making multiple responses after each stimulus. In this case, you can have two (or more) “response_” columns that describe these responses. Similarly, you might need multiple “response_time_” columns that include the time to make each response. All of these columns should be described in a corresponding .json file. 
+
  
 
 
